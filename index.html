@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smith Magrati | Aerospace Engineering Portfolio & Roadmap</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        space: {
+                            950: '#020617',
+                            900: '#090d16',
+                            800: '#111827',
+                            700: '#1f293d',
+                        },
+                        cyan: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        /* Custom Starry Canvas Background */
+        #space-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* Glassmorphism utility */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(34, 211, 238, 0.15);
+        }
+        .glass-card:hover {
+            border-color: rgba(34, 211, 238, 0.4);
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.1);
+        }
+        /* Glowing neon utilities */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+        }
+        .glow-box {
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0891b2;
+        }
+    </style>
+</head>
+<body class="bg-space-950 text-slate-100 relative selection:bg-cyan-500 selection:text-space-950">
+
+    <!-- Starry Background Canvas -->
+    <canvas id="space-canvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-space-950/80 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center glow-box group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-rocket text-space-950 text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-bold tracking-wider bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">SMITH MAGRATI</span>
+                    <span class="block text-xs text-cyan-400/80 font-mono tracking-widest uppercase">Aerospace Engineer</span>
+                </div>
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#roadmap" class="text-slate-300 hover:text-cyan-400 transition-colors">Roadmap</a>
+                <a href="#universities" class="text-slate-300 hover:text-cyan-400 transition-colors">Dream Universities</a>
+                <a href="#scholarships" class="text-slate-300 hover:text-cyan-400 transition-colors">Scholarships</a>
+                <a href="#accommodations" class="text-slate-300 hover:text-cyan-400 transition-colors">Accommodations</a>
+                <a href="#contact" class="text-slate-300 hover:text-cyan-400 transition-colors">Contact</a>
+            </nav>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-space-950 font-semibold text-sm transition-all shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40">
+                    Connect With Me
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-cyan-400 focus:outline-none p-2">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-space-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#roadmap" class="block py-2 text-slate-300 hover:text-cyan-400 font-medium">Roadmap</a>
+            <a href="#universities" class="block py-2 text-slate-300 hover:text-cyan-400 font-medium">Dream Universities</a>
+            <a href="#scholarships" class="block py-2 text-slate-300 hover:text-cyan-400 font-medium">Scholarships</a>
+            <a href="#accommodations" class="block py-2 text-slate-300 hover:text-cyan-400 font-medium">Accommodations</a>
+            <a href="#contact" class="block py-2 text-slate-300 hover:text-cyan-400 font-medium">Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 pt-24 pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-card border border-cyan-500/30 text-cyan-400 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span>Targeting TU Delft & MIT • Aerospace Aspirations</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none">
+                        Engineering <br>
+                        <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent glow-text">Beyond Horizons</span>
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 font-light">
+                        Hello, I am <strong class="text-cyan-400 font-semibold">Smith Magrati</strong>. Passionate about spacecraft propulsion, aerodynamic structures, and pushing the boundaries of flight. This is my strategic roadmap to world-class aerospace engineering excellence.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-5">
+                        <a href="#roadmap" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-space-950 font-bold transition-all shadow-xl shadow-cyan-500/25 flex items-center justify-center space-x-3 group">
+                            <span>Explore Career Roadmap</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#universities" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-card text-slate-200 hover:text-cyan-400 font-semibold transition-all flex items-center justify-center space-x-3">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Dream Universities</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400 font-mono">05</div>
+                            <div class="text-xs text-slate-400 mt-1">Roadmap Phases</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-blue-400 font-mono">TU Delft</div>
+                            <div class="text-xs text-slate-400 mt-1">Dream MSc Target</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400 font-mono">MIT</div>
+                            <div class="text-xs text-slate-400 mt-1">AeroAstro Goal</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Graphic / Card -->
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-cyan-500 to-blue-600 opacity-30 blur-2xl"></div>
+                    <div class="relative glass-card rounded-3xl p-8 border border-cyan-500/20 shadow-2xl">
+                        <div class="flex items-center justify-between pb-6 border-b border-slate-800">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <span class="text-xs font-mono text-cyan-400">MISSION_CONTROL_v2.6</span>
+                        </div>
+                        <div class="py-6 space-y-5">
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs text-slate-400 font-mono">
+                                    <span>CANDIDATE: SMITH MAGRATI</span>
+                                    <span class="text-cyan-400">STATUS: ACTIVE</span>
+                                </div>
+                                <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-cyan-500 to-blue-500 w-3/5 rounded-full"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 pt-2">
+                                <div class="flex items-start space-x-3 p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <i class="fa-solid fa-satellite text-cyan-400 mt-1"></i>
+                                    <div>
+                                        <div class="text-sm font-semibold text-slate-200">Aerospace Specialization</div>
+                                        <div class="text-xs text-slate-400">Focus on Flight Dynamics, Propulsion & Space Systems</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3 p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <i class="fa-solid fa-compass-drafting text-blue-400 mt-1"></i>
+                                    <div>
+                                        <div class="text-sm font-semibold text-slate-200">Core Tools</div>
+                                        <div class="text-xs text-slate-400">Python, MATLAB, CAD, ANSYS, Simulink</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3 p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <i class="fa-solid fa-bullseye text-indigo-400 mt-1"></i>
+                                    <div>
+                                        <div class="text-sm font-semibold text-slate-200">Ultimate Objective</div>
+                                        <div class="text-xs text-slate-400">Lead Spacecraft Systems Engineer & Researcher</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
+                            <span>Netherlands & USA</span>
+                            <span class="text-cyan-400 font-mono">ORBIT: ESTABLISHED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career & Academic Roadmap Section -->
+    <section id="roadmap" class="py-24 relative z-10 bg-space-900/50 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 text-sm font-mono uppercase tracking-widest">Strategic Flight Plan</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Academic & Career Roadmap</h2>
+                <p class="text-slate-400 text-base sm:text-lg">A structured, 5-phase strategic trajectory designed to transition foundational passion into world-class aerospace leadership.</p>
+            </div>
+
+            <!-- Roadmap Grid / Timeline -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                <!-- Phase 1 -->
+                <div class="glass-card rounded-2xl p-6 relative group hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Phase 01</span>
+                            <span class="text-slate-500 font-mono text-sm">Years 1-2</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">Foundation & High School Excellence</h3>
+                        <p class="text-sm text-slate-400 mb-6">Mastering advanced mathematics, physics, and initiating foundational coding skills in Python & MATLAB.</p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-cyan-400"></i><span>Advanced Calculus & Physics</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-cyan-400"></i><span>Model Rocketry & Robotics</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-cyan-400"></i><span>Python / MATLAB Basics</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="glass-card rounded-2xl p-6 relative group hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Phase 02</span>
+                            <span class="text-slate-500 font-mono text-sm">Years 3-5</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">Undergraduate Bachelor's Degree</h3>
+                        <p class="text-sm text-slate-400 mb-6">Pursuing BSc in Aerospace/Mechanical Engineering with top-tier academic standing and research.</p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-cyan-400"></i><span>Maintain High CGPA (&ge;75%)</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-cyan-400"></i><span>Aerodynamics & Propulsion Labs</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-cyan-400"></i><span>Undergraduate Research Internships</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="glass-card rounded-2xl p-6 relative group hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between border-cyan-500/40 glow-box">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Phase 03</span>
+                            <span class="text-cyan-400 font-mono text-sm">Year 06</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">TU Delft MSc Target</h3>
+                        <p class="text-sm text-slate-400 mb-6">Securing admission into Europe's premier aerospace faculty in the Netherlands.</p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-cyan-400"></i><span>IELTS (&ge;6.5) / TOEFL (&ge;90)</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-cyan-400"></i><span>GRE Preparation</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-cyan-400"></i><span>Studielink & Motivation Letter</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="glass-card rounded-2xl p-6 relative group hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Phase 04</span>
+                            <span class="text-slate-500 font-mono text-sm">Years 7-8</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">MIT Graduate / PhD Path</h3>
+                        <p class="text-sm text-slate-400 mb-6">Targeting MIT's Department of Aeronautics and Astronautics (AeroAstro).</p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-indigo-400"></i><span>Published Capstone Research</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-indigo-400"></i><span>3 Stellar Recommendation Letters</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-indigo-400"></i><span>TOEFL iBT (&ge;100)</span></li>
+                    </ul>
+                </div>
+
+                <!-- Phase 5 -->
+                <div class="glass-card rounded-2xl p-6 relative group hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">Phase 05</span>
+                            <span class="text-slate-500 font-mono text-sm">Future</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-100 mb-2 group-hover:text-cyan-400 transition-colors">Global Aerospace Career</h3>
+                        <p class="text-sm text-slate-400 mb-6">Leading aerospace innovations as a Systems Engineer at space agencies & private pioneers.</p>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 border-t border-slate-800 pt-4">
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-blue-400"></i><span>Spacecraft Systems Engineer</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-blue-400"></i><span>ESA / NASA / SpaceX / Boeing</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-blue-400"></i><span>Sustainable Aviation Pioneer</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dream Universities Section -->
+    <section id="universities" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 text-sm font-mono uppercase tracking-widest">Global Excellence</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Dream Universities</h2>
+                <p class="text-slate-400 text-base sm:text-lg">TU Delft and MIT represent the absolute pinnacle of global aerospace engineering education and research.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- TU Delft Card -->
+                <div class="glass-card rounded-3xl p-8 sm:p-10 border border-cyan-500/30 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-2xl font-bold">
+                                    TU
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-extrabold text-slate-100">TU Delft</h3>
+                                    <span class="text-sm text-cyan-400 font-mono">Delft University of Technology, Netherlands</span>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-mono border border-cyan-500/30">MSc Target</span>
+                        </div>
+
+                        <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+                            Renowned for world-class wind tunnels, space simulation laboratories, and unmatched expertise in aerospace structures, flight performance, and interplanetary exploration tracks.
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <h4 class="text-xs font-mono text-cyan-400 uppercase tracking-wider">Admission Requirements</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <div class="text-slate-400 text-xs font-mono">Bachelor's CGPA</div>
+                                    <div class="font-bold text-slate-200 mt-0.5">&ge; 75% or Top Tier</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <div class="text-slate-400 text-xs font-mono">English Language</div>
+                                    <div class="font-bold text-slate-200 mt-0.5">IELTS 6.5+ / TOEFL 90+</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <div class="text-slate-400 text-xs font-mono">Standardized Test</div>
+                                    <div class="font-bold text-slate-200 mt-0.5">GRE Required for Intl</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <div class="text-slate-400 text-xs font-mono">Application Deadline</div>
+                                    <div class="font-bold text-slate-200 mt-0.5">January 15 (Priority)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-location-dot text-cyan-400 mr-1.5"></i> Delft, Netherlands</span>
+                        <a href="https://www.tudelft.nl" target="_blank" class="text-cyan-400 hover:text-cyan-300 text-sm font-semibold flex items-center space-x-1.5">
+                            <span>Official Website</span>
+                            <i class="fa-solid fa-external-link text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MIT Card -->
+                <div class="glass-card rounded-3xl p-8 sm:p-10 border border-indigo-500/30 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-14 h-14 rounded-2xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 text-2xl font-bold">
+                                    MIT
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-extrabold text-slate-100">MIT</h3>
+                                    <span class="text-sm text-indigo-400 font-mono">Massachusetts Institute of Technology, USA</span>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-mono border border-indigo-500/30">Graduate / PhD</span>
+                        </div>
+
+                        <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+                            Home to the world-renowned Department of Aeronautics and Astronautics (AeroAstro), pioneering human spaceflight systems, autonomous avionics, and cutting-edge propulsion.
+                        </p>
+
+                        <div class="space-y-4 mb-8">
+                            <h4 class="text-xs font-mono text-indigo-400 uppercase tracking-wider">Admission Requirements</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <div class="text-slate-400 text-xs font-mono">Academic Excellence</div>
+                                    <div class="font-bold text-slate-200 mt-0.5">Exceptional Profile / GPA</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <div class="text-slate-400 text-xs font-mono">English Proficiency</div>
+                                    <div class="font-bold text-slate-200 mt-0.5">TOEFL iBT 100+ / IELTS 7+</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <div class="text-slate-400 text-xs font-mono">Recommendations</div>
+                                    <div class="font-bold text-slate-200 mt-0.5">3 Academic / Research</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-space-900/80 border border-slate-800">
+                                    <div class="text-slate-400 text-xs font-mono">Statement of Objectives</div>
+                                    <div class="font-bold text-slate-200 mt-0.5">Research Vision Focus</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-slate-800 flex items-center justify-between">
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-location-dot text-indigo-400 mr-1.5"></i> Cambridge, MA, USA</span>
+                        <a href="https://aeroastro.mit.edu" target="_blank" class="text-indigo-400 hover:text-indigo-300 text-sm font-semibold flex items-center space-x-1.5">
+                            <span>Official Website</span>
+                            <i class="fa-solid fa-external-link text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scholarships & Funding Plan Section -->
+    <section id="scholarships" class="py-24 relative z-10 bg-space-900/50 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 text-sm font-mono uppercase tracking-widest">Financial Strategy</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Scholarships & Funding Plan</h2>
+                <p class="text-slate-400 text-base sm:text-lg">Proactive financial planning to fund world-class international education without barriers.</p>
+            </div>
+
+            <!-- Interactive Tabs -->
+            <div class="flex justify-center mb-10">
+                <div class="inline-flex p-1.5 rounded-2xl glass-card border border-slate-800 space-x-2">
+                    <button onclick="switchTab('delft')" id="btn-delft" class="px-6 py-3 rounded-xl text-sm font-semibold transition-all bg-cyan-500 text-space-950 shadow-lg shadow-cyan-500/20">
+                        TU Delft Scholarships
+                    </button>
+                    <button onclick="switchTab('mit')" id="btn-mit" class="px-6 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white">
+                        MIT Fellowships & Assistantships
+                    </button>
+                    <button onclick="switchTab('external')" id="btn-external" class="px-6 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white">
+                        External Grants
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content Containers -->
+            <div class="max-w-4xl mx-auto">
+                <!-- TU Delft Tab -->
+                <div id="content-delft" class="glass-card rounded-3xl p-8 sm:p-10 border border-cyan-500/30 space-y-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-100">TU Delft Excellence Scholarships</h3>
+                            <span class="text-xs text-cyan-400 font-mono">Justus & Louise van Effen Excellence Scholarships</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        These prestigious scholarships cover full tuition fees for any TU Delft MSc program and provide a generous monthly stipend for living expenses in the Netherlands. Selection is based on academic excellence (top 10% of undergraduate class) and motivation statement quality.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800">
+                        <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800">
+                            <div class="text-xs text-slate-400 font-mono">Coverage</div>
+                            <div class="font-bold text-cyan-400 mt-1">Full Tuition + Living</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800">
+                            <div class="text-xs text-slate-400 font-mono">Application Deadline</div>
+                            <div class="font-bold text-slate-200 mt-1">Early December / Jan</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800">
+                            <div class="text-xs text-slate-400 font-mono">Eligibility</div>
+                            <div class="font-bold text-slate-200 mt-1">International MSc Students</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MIT Tab -->
+                <div id="content-mit" class="glass-card rounded-3xl p-8 sm:p-10 border border-indigo-500/30 space-y-6 hidden">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-100">MIT Graduate Fellowships & Assistantships</h3>
+                            <span class="text-xs text-indigo-400 font-mono">AeroAstro Departmental Financial Support</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        MIT provides robust financial support for graduate students in Aeronautics and Astronautics. Admitted PhD and MSc students are frequently supported through Graduate Research Assistantships (RA) and Teaching Assistantships (TA), covering full tuition, health insurance, and monthly stipends.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800">
+                        <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800">
+                            <div class="text-xs text-slate-400 font-mono">Support Type</div>
+                            <div class="font-bold text-indigo-400 mt-1">RA / TA / Fellowships</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800">
+                            <div class="text-xs text-slate-400 font-mono">Stipend Coverage</div>
+                            <div class="font-bold text-slate-200 mt-1">Full Living Expenses</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800">
+                            <div class="text-xs text-slate-400 font-mono">Decision Timeline</div>
+                            <div class="font-bold text-slate-200 mt-1">By March 15</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- External Grants Tab -->
+                <div id="content-external" class="glass-card rounded-3xl p-8 sm:p-10 border border-blue-500/30 space-y-6 hidden">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-100">External & National STEM Grants</h3>
+                            <span class="text-xs text-blue-400 font-mono">Global Educational Foundations</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Exploring Holland Scholarships, regional bilateral government grants, and international science foundations (such as Fulbright and Rotary Foundation grants) to supplement funding for international tuition and travel expenses.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-800">
+                        <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800">
+                            <div class="text-xs text-slate-400 font-mono">Grant Scope</div>
+                            <div class="font-bold text-blue-400 mt-1">Partial / Travel Awards</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800">
+                            <div class="text-xs text-slate-400 font-mono">Applications</div>
+                            <div class="font-bold text-slate-200 mt-1">Ongoing Annual Cycles</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800">
+                            <div class="text-xs text-slate-400 font-mono">Diversity Focus</div>
+                            <div class="font-bold text-slate-200 mt-1">Merit & STEM Leadership</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodation Strategy Section -->
+    <section id="accommodations" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 text-sm font-mono uppercase tracking-widest">Living & Housing</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">Accommodation Strategy</h2>
+                <p class="text-slate-400 text-base sm:text-lg">Securing comfortable, convenient, and student-friendly housing in Delft (Netherlands) and Boston/Cambridge (USA).</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <!-- Delft Housing -->
+                <div class="glass-card rounded-3xl p-8 sm:p-10 border border-cyan-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-xl font-bold">
+                                <i class="fa-solid fa-house"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-100">TU Delft Housing (Netherlands)</h3>
+                                <span class="text-xs text-cyan-400 font-mono">DUWO & Student Cooperatives</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+                            TU Delft partners with local housing corporation <strong class="text-cyan-400">DUWO</strong> to reserve furnished studio apartments and shared student housing for international students. Early registration through the TU Delft Accommodates portal is crucial.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
+                                <span><strong>Action Timeline:</strong> Apply via TU Delft housing portal immediately upon admission confirmation (May-June).</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
+                                <span><strong>Commute:</strong> Biking distance to the Aerospace Engineering faculty building.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-circle-check text-cyan-400 mt-1"></i>
+                                <span><strong>Estimated Rent:</strong> €450 – €750 / month (utilities included).</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-space-900/80 border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+                        <span>Status: Prepared for Priority Booking</span>
+                        <span class="text-cyan-400 font-mono">NETHERLANDS</span>
+                    </div>
+                </div>
+
+                <!-- MIT Boston Housing -->
+                <div class="glass-card rounded-3xl p-8 sm:p-10 border border-indigo-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 text-xl font-bold">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-100">MIT Graduate Residences (Boston, USA)</h3>
+                                <span class="text-xs text-indigo-400 font-mono">On-Campus & Cambridge Off-Campus</span>
+                            </div>
+                        </div>
+                        <p class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
+                            MIT offers vibrant graduate student dormitories like Tang Hall, Edgerly Labs, and Sidney-Pacific. Additionally, the MIT Housing Office provides verified listings for off-campus apartments in Cambridge and Boston neighborhoods.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-circle-check text-indigo-400 mt-1"></i>
+                                <span><strong>Action Timeline:</strong> Housing lottery applications open in early spring for fall entry.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-circle-check text-indigo-400 mt-1"></i>
+                                <span><strong>Commute:</strong> Direct campus access via Red Line or campus shuttle services.</span>
+                            </li>
+                            <li class="flex items-start space-x-3">
+                                <i class="fa-solid fa-circle-check text-indigo-400 mt-1"></i>
+                                <span><strong>Estimated Rent:</strong> $1,100 – $1,800 / month (shared/studio options).</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-space-900/80 border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+                        <span>Status: MIT Housing Portal Ready</span>
+                        <span class="text-indigo-400 font-mono">MASSACHUSETTS, USA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative z-10 bg-space-900/50 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-cyan-400 text-sm font-mono uppercase tracking-widest">Initiate Contact</span>
+                        <!-- Edit Controls -->
+                        <div class="flex items-center space-x-2">
+                            <button id="toggle-edit-contact" onclick="toggleContactEdit()" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-400 text-xs font-mono flex items-center space-x-1.5 transition-all">
+                                <i id="edit-icon" class="fa-solid fa-pen-to-square"></i>
+                                <span id="edit-btn-text">Edit Contact Info</span>
+                            </button>
+                            <button id="reset-contact-btn" onclick="resetContactInfo()" title="Reset to Default" class="hidden px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-mono transition-all">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-5xl font-extrabold">Let's Build the Future Together</h2>
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        Whether you are a university admissions officer, aerospace researcher, or potential collaborator, I would love to connect and discuss space exploration, aerodynamics, and engineering innovations.
+                    </p>
+
+                    <!-- Availability Status Banner -->
+                    <div class="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center space-x-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping flex-shrink-0"></span>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-[10px] font-mono text-cyan-400 uppercase tracking-wider">Availability Status</div>
+                            <div id="contact-status" class="contact-editable text-xs sm:text-sm font-medium text-slate-100 truncate outline-none rounded px-1 -mx-1 transition-all">Open for Aerospace Research & MSc Inquiries</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Editable Contact Details List -->
+                    <div class="space-y-4 pt-2">
+                        <!-- Email -->
+                        <div class="flex items-center space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-xs text-slate-400 font-mono">Direct Email</div>
+                                <a id="contact-email" href="mailto:smithmagrati38@gmail.com" class="contact-editable block text-slate-200 hover:text-cyan-400 font-semibold text-sm sm:text-base truncate outline-none rounded px-1.5 -mx-1.5 transition-all">smithmagrati38@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <!-- LinkedIn -->
+                        <div class="flex items-center space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-xs text-slate-400 font-mono">Professional Network</div>
+                                <div id="contact-linkedin" class="contact-editable text-slate-200 font-semibold text-sm sm:text-base truncate outline-none rounded px-1.5 -mx-1.5 transition-all">linkedin.com/in/smith-magrati</div>
+                            </div>
+                        </div>
+
+                        <!-- GitHub / Portfolio -->
+                        <div class="flex items-center space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-xs text-slate-400 font-mono">GitHub & Code Portfolio</div>
+                                <div id="contact-github" class="contact-editable text-slate-200 font-semibold text-sm sm:text-base truncate outline-none rounded px-1.5 -mx-1.5 transition-all">github.com/smith-magrati-aero</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auto-Save Toast Notification -->
+                    <div id="save-toast" class="opacity-0 transition-opacity duration-300 text-xs font-mono text-emerald-400 flex items-center space-x-1.5">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Changes saved automatically to browser storage</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="glass-card rounded-3xl p-8 sm:p-10 border border-cyan-500/30 relative">
+                        <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-xs font-mono text-slate-300 uppercase">Your Name</label>
+                                    <input type="text" required placeholder="Dr. Jane Doe" class="w-full px-4 py-3 rounded-xl bg-space-950 border border-slate-800 focus:border-cyan-400 focus:outline-none text-slate-100 text-sm transition-colors">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs font-mono text-slate-300 uppercase">Your Email</label>
+                                    <input type="email" required placeholder="jane@university.edu" class="w-full px-4 py-3 rounded-xl bg-space-950 border border-slate-800 focus:border-cyan-400 focus:outline-none text-slate-100 text-sm transition-colors">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-mono text-slate-300 uppercase">Subject / Inquiry</label>
+                                <input type="text" required placeholder="TU Delft & MIT Collaboration / Mentorship" class="w-full px-4 py-3 rounded-xl bg-space-950 border border-slate-800 focus:border-cyan-400 focus:outline-none text-slate-100 text-sm transition-colors">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-mono text-slate-300 uppercase">Message</label>
+                                <textarea rows="4" required placeholder="Hello Smith, let's discuss your aerospace research roadmap..." class="w-full px-4 py-3 rounded-xl bg-space-950 border border-slate-800 focus:border-cyan-400 focus:outline-none text-slate-100 text-sm transition-colors"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-space-950 font-bold transition-all shadow-xl shadow-cyan-500/25 flex items-center justify-center space-x-2">
+                                <span>Transmit Message</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+
+                        <!-- Success Custom Modal (No Alert) -->
+                        <div id="success-modal" class="hidden absolute inset-0 bg-space-950/90 backdrop-blur-md rounded-3xl flex flex-col items-center justify-center text-center p-8 space-y-4">
+                            <div class="w-16 h-16 rounded-full bg-cyan-500/20 border border-cyan-500 text-cyan-400 flex items-center justify-center text-2xl animate-bounce">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-100">Transmission Successful!</h3>
+                            <p class="text-sm text-slate-300 max-w-sm">Thank you for connecting with Smith Magrati. Your message has entered the orbital queue and will be answered shortly.</p>
+                            <button onclick="resetForm()" class="px-6 py-2.5 rounded-xl bg-cyan-500 text-space-950 font-semibold text-sm hover:bg-cyan-400 transition-colors">
+                                Send Another Message
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-800/80 bg-space-950 relative z-10 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="flex items-center justify-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                    <i class="fa-solid fa-rocket text-space-950 text-xs"></i>
+                </div>
+                <span class="text-lg font-bold tracking-wider text-slate-100">SMITH MAGRATI</span>
+            </div>
+            <p class="text-xs text-slate-500 font-mono">
+                Aerospace Engineering Portfolio • Targeting TU Delft & MIT • Aiming Beyond the Stars.
+            </p>
+            <p class="text-xs text-slate-600">
+                &copy; 2026 Smith Magrati. All rights reserved. Built with precision and passion.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactive Handlers -->
+    <script>
+        // Starry Canvas Background Animation
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const stars = [];
+        const numStars = Math.floor(window.innerWidth * window.innerHeight / 2500);
+
+        for (let i = 0; i < numStars; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.5,
+                alpha: Math.random(),
+                speed: Math.random() * 0.02 + 0.005
+            });
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ffffff';
+            
+            stars.forEach(star => {
+                ctx.globalAlpha = star.alpha;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                star.alpha += star.speed;
+                if (star.alpha > 1 || star.alpha < 0.1) {
+                    star.speed = -star.speed;
+                }
+            });
+
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Scholarship Tabs Switching
+        function switchTab(tab) {
+            const btnDelft = document.getElementById('btn-delft');
+            const btnMit = document.getElementById('btn-mit');
+            const btnExternal = document.getElementById('btn-external');
+
+            const contentDelft = document.getElementById('content-delft');
+            const contentMit = document.getElementById('content-mit');
+            const contentExternal = document.getElementById('content-external');
+
+            // Reset buttons
+            btnDelft.className = "px-6 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white";
+            btnMit.className = "px-6 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white";
+            btnExternal.className = "px-6 py-3 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white";
+
+            // Hide all content
+            contentDelft.classList.add('hidden');
+            contentMit.classList.add('hidden');
+            contentExternal.classList.add('hidden');
+
+            if (tab === 'delft') {
+                btnDelft.className = "px-6 py-3 rounded-xl text-sm font-semibold transition-all bg-cyan-500 text-space-950 shadow-lg shadow-cyan-500/20";
+                contentDelft.classList.remove('hidden');
+            } else if (tab === 'mit') {
+                btnMit.className = "px-6 py-3 rounded-xl text-sm font-semibold transition-all bg-indigo-500 text-space-950 shadow-lg shadow-indigo-500/20";
+                contentMit.classList.remove('hidden');
+            } else if (tab === 'external') {
+                btnExternal.className = "px-6 py-3 rounded-xl text-sm font-semibold transition-all bg-blue-500 text-space-950 shadow-lg shadow-blue-500/20";
+                contentExternal.classList.remove('hidden');
+            }
+        }
+
+        // Contact Form Submission (Custom modal instead of alert)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function resetForm() {
+            document.getElementById('contact-form').reset();
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+        }
+
+        // Editable Contact Information with localStorage Persistence
+        const DEFAULT_CONTACTS = {
+            'contact-status': 'Open for Aerospace Research & MSc Inquiries',
+            'contact-email': 'smithmagrati38@gmail.com',
+            'contact-linkedin': 'linkedin.com/in/smith-magrati',
+            'contact-github': 'github.com/smith-magrati-aero'
+        };
+
+        const STORAGE_KEY = 'smith_magrati_contact_info_v2';
+// ... existing code ... -->
